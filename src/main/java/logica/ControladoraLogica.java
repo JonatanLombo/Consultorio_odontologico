@@ -1,6 +1,7 @@
 
 package logica;
 
+import java.util.ArrayList;
 import java.util.List;
 import persistencia.ControladoraPersistencia;
 
@@ -38,7 +39,7 @@ public class ControladoraLogica {
         return controlPersis.getOdontologos();
     }
 
-    public void crearOdonto(String documento, String nombre, String apellido, String telefono, String direccion, String fechaNac, String especialidad) {
+   /* public void crearOdonto(String documento, String nombre, String apellido, String telefono, String direccion, String fechaNac, String especialidad) {
         Odontologo odonto = new Odontologo();
         odonto.setDocumento(documento);
         odonto.setNombre(nombre);
@@ -47,6 +48,25 @@ public class ControladoraLogica {
         odonto.setDireccion(direccion);
         odonto.setFecha_nac(fechaNac);
         odonto.getEspecialidad();
+    }*/
+
+    public boolean verificarIngreso(String usuario, String contrasenia) {
+        boolean ingreso = false;
+        
+        List<Usuario>listaUsuarios = new ArrayList<Usuario>();
+        listaUsuarios = controlPersis.getUsuarios();
+        
+        for(Usuario usua: listaUsuarios){
+            if(usua.getNombreUsuario().equals(usuario)){
+                if(usua.getContrasenia().equals(contrasenia)){
+                    ingreso = true;
+                }
+                else{
+                    ingreso = false;
+                }
+            }
+        } 
+        return ingreso;
     }
 
 }

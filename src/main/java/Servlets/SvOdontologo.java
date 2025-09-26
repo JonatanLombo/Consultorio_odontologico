@@ -42,7 +42,7 @@ public class SvOdontologo extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
          //Traer los datos del form
-        String documento = request.getParameter("documento");
+       /* String documento = request.getParameter("documento");
         String nombre = request.getParameter("nombre");
         String apellido = request.getParameter("apellido");
         String telefono = request.getParameter("telefono");
@@ -52,7 +52,7 @@ public class SvOdontologo extends HttpServlet {
         //Pasa los datos a la logica
         controlLogica.crearOdonto(documento,nombre,apellido,telefono,direccion,fechaNac,especialidad);
         //Redirecciona a index
-        response.sendRedirect("index.jsp");  
+        response.sendRedirect("index.jsp");  */
     }
 
     @Override
